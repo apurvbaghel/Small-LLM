@@ -1,0 +1,35 @@
+project:
+  name: patent_law_small_train
+  seed: 42
+
+paths:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  tokenized_data_dir: data/tokenized_small
+  checkpoint_dir: checkpoints/patent_law_small
+  log_dir: logs
+
+tokenizer:
+  encoding_name: cl100k_base
+
+model:
+  block_size: 128
+  vocab_size: 100277
+  n_layers: 4
+  n_heads: 4
+  d_model: 256
+  d_ff: 1024
+  dropout_rate: 0.1
+
+training:
+  batch_size: 8
+  max_steps: 3000
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  warmup_steps: 100
+  train_split: 0.9
+  log_every_steps: 10
+  eval_every_steps: 100
+  save_every_steps: 500
+  keep_last_checkpoints: 3

@@ -1,0 +1,30 @@
+[project]
+name = "indian-patent-law-llm"
+version = "0.1.0"
+description = "Small decoder-only LLM trained from scratch on Indian patent law text using the JAX AI Stack."
+requires-python = ">=3.11"
+dependencies = [
+  "jax",
+  "flax",
+  "optax",
+  "orbax-checkpoint",
+  "grain",
+  "tiktoken",
+  "numpy",
+  "pydantic",
+  "pyyaml",
+  "pypdf",
+  "pymupdf",
+  "streamlit",
+  "fastapi",
+  "uvicorn",
+  "pytest",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
